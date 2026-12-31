@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CA 120 Week 1: Food Safety Lecture, Quiz &amp; Completion Certificate</title>
+  <style>
+    :root {
+      --bg: #f5f3ed;
+      --surface: #ffffff;
+      --ink: #1c221f;
+      --muted: #526058;
+      --accent: #1b5e47;
+      --accent-dark: #134433;
+      --accent-soft: #e6f2ed;
+      --warn: #9a3412;
+      --warn-soft: #fff7ed;
+      --ok: #166534;
+      --ok-soft: #dcfce7;
+      --border: #d6ddd8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      line-height: 1.2;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1.1rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      flex-wrap: wrap;
+    }
+    .nav-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.58rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-arrow:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-pill {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #b9d5ca;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-pill.active {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent-dark);
+    }
+    .stage {
+      display: none;
+    }
+    .stage.active {
+      display: block;
+    }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0.25rem 0 0.9rem;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--accent-dark);
+    }
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .lecture-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .card-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .lecture-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+    .lecture-card p, .lecture-card ul {
+      margin: 0 0 0.6rem;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .lecture-card ul {
+      padding-left: 1.15rem;
+    }
+    .lecture-card li {
+      margin-bottom: 0.35rem;
+    }
+    .danger-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+    .cold { background: #dbeafe; color: #1e3a8a; padding: 0.5rem 0.25rem; }
+    .dz { background: #fee2e2; color: #991b1b; padding: 0.5rem 0.25rem; }
+    .hot { background: #ffedd5; color: #9a3412; padding: 0.5rem 0.25rem; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+    .chip {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #b9d5ca;
+      border-radius: 999px;
+      padding: 0.18rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .quiz-panel, .cert-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .student-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input[type="text"] {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #fcfcfb;
+    }
+    .question {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1rem;
+      background: #fafaf7;
+    }
+    .question.correct { border-color: #86efac; background: #f0fdf4; }
+    .question.incorrect { border-color: #fca5a5; background: #fef2f2; }
+    .q-title {
+      font-weight: 700;
+      margin: 0 0 0.6rem;
+      font-size: 0.98rem;
+    }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.35rem 0.45rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .option:hover { background: var(--accent-soft); }
+    .q-feedback {
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    button.action-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    button.action-btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #b9d5ca; }
+    .btn-ghost { background: #eef1ef; color: var(--ink); }
+    .score-banner {
+      margin-top: 1.1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      display: none;
+    }
+    .score-banner.pass { display: block; background: var(--ok-soft); color: var(--ok); border: 1px solid #86efac; }
+    .score-banner.fail { display: block; background: var(--warn-soft); color: var(--warn); border: 1px solid #fdba74; }
+    .certificate {
+      border: 3px double var(--accent);
+      border-radius: 12px;
+      padding: 2rem;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .cert-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .cert-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin: 0.35rem 0 0.75rem;
+      color: var(--ink);
+    }
+    .cert-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+      padding: 0.15rem 1.5rem 0.3rem;
+      margin: 0.35rem 0 0.75rem;
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .cert-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+    }
+    .cert-box span {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    textarea.canvas-receipt {
+      width: 100%;
+      min-height: 145px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      background: #f8faf9;
+      color: var(--ink);
+    }
+    .status-note {
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      min-height: 1.2em;
+    }
+    .footer-arrows {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    @media print {
+      body { background: #fff; }
+      header, .nav-bar, .section-heading, .footer-arrows, .btn-row, textarea, .status-note { display: none !important; }
+      .wrap { padding: 0; max-width: 100%; }
+      .cert-panel { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">CA 120 &bull; Principles of Foods 1 &bull; Allan Hancock College</div>
+      <h1>Food Safety Lecture Cards, Quiz &amp; Canvas Completion Certificate</h1>
+      <div class="meta">Use the arrows to move between Lecture Cards, the 10-Question Quiz (100% / 10 of 10 required), and the Certificate of Completion.</div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Section navigation">
+      <button type="button" class="nav-arrow" id="prevTopBtn" aria-label="Previous section">&larr; Previous</button>
+      <div class="nav-status">
+        <button type="button" class="nav-pill active" data-stage="0">Lecture Cards</button>
+        <button type="button" class="nav-pill" data-stage="1">10-Question Quiz</button>
+        <button type="button" class="nav-pill" data-stage="2">Completion Certificate</button>
+      </div>
+      <button type="button" class="nav-arrow" id="nextTopBtn" aria-label="Next section">Next &rarr;</button>
+    </nav>
+
+    <div class="stage active" id="stage-0">
+      <div class="section-heading">
+        <h2>Lecture Cards</h2>
+        <span class="section-tag">6 Cards</span>
+      </div>
+
+      <div class="cards-grid">
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 01 &bull; Certification</div>
+            <h3>California Law &amp; ServSafe&reg;</h3>
+            <ul>
+              <li><strong>30-Day Rule:</strong> Food handlers must have a valid card on file within 30 days of hire (CA SB 602).</li>
+              <li><strong>Food Handler:</strong> Front-line staff (40 questions, typically valid 3 years).</li>
+              <li><strong>Manager:</strong> Supervisors/chefs (90 questions, proctored, typically valid 5 years).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 02 &bull; Hazards</div>
+            <h3>Three Types of Contaminants</h3>
+            <ul>
+              <li><strong>Biological:</strong> Bacteria, viruses, parasites, and fungi (leading cause of illness).</li>
+              <li><strong>Chemical:</strong> Cleaners, sanitizers, polishes, or toxic metals.</li>
+              <li><strong>Physical:</strong> Glass, bone, plastic, metal, bandages, or chipped polish.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 03 &bull; Temperature</div>
+            <h3>Temperature Danger Zone</h3>
+            <p>Bacteria multiply rapidly between <strong>41&deg;F and 135&deg;F</strong>. Discard TCS food after a cumulative 4 hours in this zone.</p>
+            <div class="danger-bar">
+              <div class="cold">Cold<br />&le;41&deg;F</div>
+              <div class="dz">Danger Zone<br />41&deg;&ndash;135&deg;F</div>
+              <div class="hot">Hot<br />&ge;135&deg;F</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 04 &bull; Hygiene</div>
+            <h3>Handwashing &amp; Glove Use</h3>
+            <ul>
+              <li><strong>Sink Stock:</strong> Hot &amp; cold running water, soap, single-use towels/air dryer, and trash bin.</li>
+              <li><strong>Gloves:</strong> Wash hands first; never rinse, reuse, or blow into gloves; change between tasks or tears.</li>
+              <li><strong>Nails:</strong> Short, clean, no polish or false nails.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 05 &bull; Allergens</div>
+            <h3>Cross-Contamination &amp; Big Nine</h3>
+            <p>Always wash &amp; sanitize between raw meat and ready-to-eat prep. Heat does <strong>not</strong> destroy allergens.</p>
+            <div class="chips">
+              <span class="chip">Milk</span>
+              <span class="chip">Eggs</span>
+              <span class="chip">Fish</span>
+              <span class="chip">Shellfish</span>
+              <span class="chip">Tree Nuts</span>
+              <span class="chip">Peanuts</span>
+              <span class="chip">Wheat</span>
+              <span class="chip">Soy</span>
+              <span class="chip">Sesame</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 06 &bull; Sanitation</div>
+            <h3>Cleaning vs. Sanitizing</h3>
+            <ul>
+              <li><strong>Cleaning:</strong> Removes visible food, grease, and soil with detergent &amp; water.</li>
+              <li><strong>Sanitizing:</strong> Reduces pathogens on a pre-cleaned surface to safe levels (chemical or &ge;171&deg;F heat).</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="footer-arrows">
+        <span></span>
+        <button type="button" class="nav-arrow" data-goto="1">Quiz &rarr;</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage-1">
+      <div class="section-heading">
+        <h2>10-Question Food Safety Quiz</h2>
+        <span class="section-tag" id="quizStatus">0 / 10 Answered &bull; 10/10 Required</span>
+      </div>
+
+      <section class="quiz-panel">
+        <div class="student-bar">
+          <label class="field">
+            Student Full Name
+            <input type="text" id="studentName" placeholder="e.g., Jordan Alvarez" />
+          </label>
+          <label class="field">
+            Section / Lab Day (Optional)
+            <input type="text" id="studentSection" placeholder="e.g., CA 120 - Monday Lab" />
+          </label>
+        </div>
+
+        <form id="quizForm"></form>
+
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-primary" id="gradeBtn">Grade Quiz &amp; Check Certificate</button>
+          <button type="button" class="action-btn btn-ghost" id="resetBtn">Reset Answers</button>
+        </div>
+
+        <div class="score-banner" id="scoreBanner" role="status" aria-live="polite"></div>
+      </section>
+
+      <div class="footer-arrows">
+        <button type="button" class="nav-arrow" data-goto="0">&larr; Lecture Cards</button>
+        <button type="button" class="nav-arrow" data-goto="2">Certificate &rarr;</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage-2">
+      <div class="section-heading">
+        <h2>Certificate of Completion</h2>
+        <span class="section-tag" id="certBadge">100% (10/10) Required</span>
+      </div>
+
+      <section class="cert-panel">
+        <div class="certificate" id="certificateCard">
+          <div class="cert-kicker">Allan Hancock College &bull; Culinary Arts &amp; Hospitality</div>
+          <h3 class="cert-title">Certificate of Completion</h3>
+          <div>This certifies that</div>
+          <div class="cert-name" id="certName">Student Name</div>
+          <div>has completed the <strong>CA 120 Week 1 Food Safety Lecture &amp; Assessment</strong></div>
+          <div class="cert-grid">
+            <div class="cert-box"><span>Score</span><strong id="certScore">0 / 10 (0%)</strong></div>
+            <div class="cert-box"><span>Status</span><strong id="certStatus">100% (10/10) Required</strong></div>
+            <div class="cert-box"><span>Date</span><strong id="certDate">&mdash;</strong></div>
+          </div>
+        </div>
+
+        <label class="field" style="margin-bottom:0.5rem;">
+          Copy-and-Paste Canvas Submission Summary
+          <textarea class="canvas-receipt" id="canvasSummary" readonly></textarea>
+        </label>
+
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-primary" id="copyBtn">Copy Canvas Summary</button>
+          <button type="button" class="action-btn btn-secondary" id="printBtn">Print / Save Certificate as PDF</button>
+        </div>
+        <div class="status-note" id="copyStatus"></div>
+      </section>
+
+      <div class="footer-arrows">
+        <button type="button" class="nav-arrow" data-goto="1">&larr; Quiz</button>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "1. Under California law (SB 602), within how many days of hire must a food handler have a California Food Handler Card on file with their employer?",
+        options: ["7 days", "15 days", "30 days", "90 days"],
+        answer: 2,
+        why: "California law sets a 30-day window from the date of hire."
+      },
+      {
+        q: "2. Which of the following are the three types of contaminants that can make food unsafe?",
+        options: [
+          "Biological, chemical, and physical",
+          "Bacterial, fungal, and radiological",
+          "Spoilage, cross-contact, and temperature abuse",
+          "Allergens, toxins, and sanitizers"
+        ],
+        answer: 0,
+        why: "Food safety hazards are classified as biological, chemical, or physical."
+      },
+      {
+        q: "3. What is the temperature range known as the 'Temperature Danger Zone' where bacteria grow most rapidly?",
+        options: [
+          "32°F – 100°F",
+          "41°F – 135°F (commonly cited as 40°F – 140°F in general consumer guides)",
+          "45°F – 165°F",
+          "50°F – 120°F"
+        ],
+        answer: 1,
+        why: "Commercial food safety standards define the Danger Zone as 41°F–135°F."
+      },
+      {
+        q: "4. Which of the following is the proper way to handle single-use gloves during food prep?",
+        options: [
+          "Rinse gloves with running water between tasks to save supplies",
+          "Blow into gloves to make them easier to put on quickly",
+          "Wear one pair of gloves for an entire shift as long as they don't tear",
+          "Wash hands, put on fresh gloves, and change them whenever switching tasks or if they tear"
+        ],
+        answer: 3,
+        why: "Gloves never replace handwashing and must be changed between tasks or if damaged."
+      },
+      {
+        q: "5. Which of the following lists contains items recognized among the Big Nine major food allergens?",
+        options: [
+          "Olive oil, vinegar, and lettuce",
+          "Apples, celery, and bell peppers",
+          "Milk, eggs, peanuts, tree nuts, wheat, soy, fish, shellfish, and sesame",
+          "Corn, garlic, onions, and citrus"
+        ],
+        answer: 2,
+        why: "The Big Nine are milk, eggs, peanuts, tree nuts, wheat, soy, fish, crustacean shellfish, and sesame."
+      },
+      {
+        q: "6. A cook uses the same cutting board and knife to slice raw chicken and then chops tomatoes for a salad without washing and sanitizing in between. What type of hazard is this?",
+        options: [
+          "Time-temperature abuse",
+          "Cross-contamination",
+          "Poor cleaning schedule",
+          "Chemical contamination"
+        ],
+        answer: 1,
+        why: "Transferring pathogens from raw poultry to ready-to-eat produce is cross-contamination."
+      },
+      {
+        q: "7. Which of the following is a required item at a properly stocked handwashing station?",
+        options: [
+          "Hand sanitizer only",
+          "Dish detergent and a sponge",
+          "Hot and cold running water, soap, single-use paper towels (or air dryer), and a garbage container",
+          "A shared cloth towel hanging beside the sink"
+        ],
+        answer: 2,
+        why: "Handwashing stations require running hot/cold water, soap, disposable drying, and waste disposal."
+      },
+      {
+        q: "8. Why should food handlers avoid wearing nail polish or false fingernails when preparing food?",
+        options: [
+          "They make it harder to hold a chef's knife",
+          "Dirt can accumulate under nails, and polish or false nails can flake/fall into food",
+          "They interfere with thermometer calibration",
+          "They are only allowed if gloves are not worn"
+        ],
+        answer: 1,
+        why: "Polish and artificial nails create physical contamination and hygiene risks."
+      },
+      {
+        q: "9. What is the difference between cleaning and sanitizing?",
+        options: [
+          "Cleaning uses chemicals; sanitizing uses only hot water",
+          "Cleaning removes food and dirt from a surface; sanitizing reduces pathogens to safe levels",
+          "Sanitizing removes visible grease; cleaning kills viruses",
+          "They mean the exact same thing in a commercial kitchen"
+        ],
+        answer: 1,
+        why: "Clean first to remove soil, then sanitize to reduce pathogens to safe levels."
+      },
+      {
+        q: "10. What is the main difference between the ServSafe Food Handler credential and the ServSafe Manager certification?",
+        options: [
+          "Food Handler is only for managers; Manager is for line cooks",
+          "Food Handler requires a proctored 90-question exam; Manager is a 40-question self-paced exam",
+          "Food Handler is for front-line staff (40 questions, typically valid 3 years); Manager is for supervisors/chefs (90 questions, proctored, typically valid 5 years)",
+          "There is no difference; they are interchangeable in all roles"
+        ],
+        answer: 2,
+        why: "Food Handler is front-line (40 Qs, ~3 yrs); Manager is supervisory/proctored (90 Qs, ~5 yrs)."
+      }
+    ];
+
+    const STAGES = ["stage-0", "stage-1", "stage-2"];
+    let currentStage = 0;
+
+    function goToStage(idx) {
+      currentStage = Math.max(0, Math.min(STAGES.length - 1, idx));
+      STAGES.forEach((id, i) => {
+        document.getElementById(id).classList.toggle("active", i === currentStage);
+      });
+      document.querySelectorAll(".nav-pill").forEach((pill, i) => {
+        pill.classList.toggle("active", i === currentStage);
+      });
+      document.getElementById("prevTopBtn").disabled = currentStage === 0;
+      document.getElementById("nextTopBtn").disabled = currentStage === STAGES.length - 1;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("prevTopBtn").addEventListener("click", () => goToStage(currentStage - 1));
+    document.getElementById("nextTopBtn").addEventListener("click", () => goToStage(currentStage + 1));
+    document.querySelectorAll(".nav-pill").forEach(pill => {
+      pill.addEventListener("click", () => goToStage(Number(pill.dataset.stage)));
+    });
+    document.querySelectorAll(".footer-arrows .nav-arrow").forEach(btn => {
+      btn.addEventListener("click", () => goToStage(Number(btn.dataset.goto)));
+    });
+
+    const form = document.getElementById("quizForm");
+    const letters = ["A", "B", "C", "D"];
+
+    QUESTIONS.forEach((item, idx) => {
+      const box = document.createElement("div");
+      box.className = "question";
+      box.id = `q-box-${idx}`;
+      const optionsHtml = item.options.map((opt, oIdx) => `
+        <label class="option">
+          <input type="radio" name="q${idx}" value="${oIdx}" />
+          <span><strong>${letters[oIdx]}.</strong> ${opt}</span>
+        </label>
+      `).join("");
+      box.innerHTML = `<div class="q-title">${item.q}</div>${optionsHtml}<div class="q-feedback" id="q-fb-${idx}"></div>`;
+      form.appendChild(box);
+    });
+
+    function updateAnsweredCount() {
+      let count = 0;
+      QUESTIONS.forEach((_, idx) => {
+        if (document.querySelector(`input[name="q${idx}"]:checked`)) count++;
+      });
+      document.getElementById("quizStatus").textContent = `${count} / ${QUESTIONS.length} Answered • 10/10 Required`;
+      return count;
+    }
+
+    form.addEventListener("change", updateAnsweredCount);
+
+    function updateCertificate(score, total, passed) {
+      const rawName = document.getElementById("studentName").value.trim() || "Student Name";
+      const section = document.getElementById("studentSection").value.trim() || "CA 120 (Principles of Foods 1)";
+      const pct = Math.round((score / total) * 100);
+      const dateStr = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      const statusText = passed ? "PASSED — 100% (10/10)" : "100% (10/10) REQUIRED";
+
+      document.getElementById("certName").textContent = rawName;
+      document.getElementById("certScore").textContent = `${score} / ${total} (${pct}%)`;
+      document.getElementById("certStatus").textContent = statusText;
+      document.getElementById("certDate").textContent = dateStr;
+      document.getElementById("certBadge").textContent = passed ? "100% (10/10) Met" : "100% (10/10) Required";
+
+      document.getElementById("canvasSummary").value = [
+        "ALLAN HANCOCK COLLEGE — CA 120 COMPLETION RECEIPT",
+        `Student: ${rawName}`,
+        `Section: ${section}`,
+        `Module: Week 1 Food Safety Lecture Cards & 10-Question Quiz`,
+        `Score: ${score}/${total} (${pct}%)`,
+        `Status: ${statusText}`,
+        `Date: ${dateStr}`
+      ].join("\n");
+    }
+
+    document.getElementById("gradeBtn").addEventListener("click", () => {
+      const answered = updateAnsweredCount();
+      if (answered < QUESTIONS.length) {
+        alert(`Please answer all ${QUESTIONS.length} questions before grading (${answered}/${QUESTIONS.length} answered).`);
+        return;
+      }
+      let score = 0;
+      QUESTIONS.forEach((item, idx) => {
+        const chosen = Number(document.querySelector(`input[name="q${idx}"]:checked`).value);
+        const box = document.getElementById(`q-box-${idx}`);
+        const fb = document.getElementById(`q-fb-${idx}`);
+        box.classList.remove("correct", "incorrect");
+        if (chosen === item.answer) {
+          score++;
+          box.classList.add("correct");
+          fb.style.color = "#166534";
+          fb.textContent = `Correct — ${item.why}`;
+        } else {
+          box.classList.add("incorrect");
+          fb.style.color = "#991b1b";
+          fb.textContent = `Incorrect (Correct: ${letters[item.answer]}) — ${item.why}`;
+        }
+      });
+
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      const passed = score === QUESTIONS.length;
+      const banner = document.getElementById("scoreBanner");
+      banner.className = `score-banner ${passed ? "pass" : "fail"}`;
+      banner.textContent = passed
+        ? `Quiz Complete: ${score} / ${QUESTIONS.length} (${pct}%) — Certificate unlocked. Use Next → to copy or print for Canvas.`
+        : `Quiz Complete: ${score} / ${QUESTIONS.length} (${pct}%) — 100% (10/10) is required to earn the completion certificate.`;
+
+      updateCertificate(score, QUESTIONS.length, passed);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      form.reset();
+      QUESTIONS.forEach((_, idx) => {
+        document.getElementById(`q-box-${idx}`).className = "question";
+        document.getElementById(`q-fb-${idx}`).textContent = "";
+      });
+      document.getElementById("scoreBanner").className = "score-banner";
+      document.getElementById("canvasSummary").value = "";
+      document.getElementById("certScore").textContent = "0 / 10 (0%)";
+      document.getElementById("certStatus").textContent = "100% (10/10) Required";
+      document.getElementById("certDate").textContent = "—";
+      document.getElementById("certBadge").textContent = "100% (10/10) Required";
+      updateAnsweredCount();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const summary = document.getElementById("canvasSummary").value;
+      const status = document.getElementById("copyStatus");
+      if (!summary) {
+        status.textContent = "Score 10/10 on the quiz first to generate your Canvas submission summary.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(summary);
+        status.textContent = "Copied Canvas submission summary to clipboard.";
+      } catch {
+        document.getElementById("canvasSummary").select();
+        document.execCommand("copy");
+        status.textContent = "Selected and copied summary.";
+      }
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    updateAnsweredCount();
+  </script>
+</body>
+</html>
