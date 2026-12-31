@@ -17,8 +17,6 @@
       --warn-soft: #fff7ed;
       --ok: #166534;
       --ok-soft: #dcfce7;
-      --bad: #991b1b;
-      --bad-soft: #fee2e2;
       --border: #d6ddd8;
     }
     * { box-sizing: border-box; }
@@ -39,8 +37,8 @@
       border: 1px solid var(--border);
       border-top: 6px solid var(--accent);
       border-radius: 12px;
-      padding: 1.75rem 2rem;
-      margin-bottom: 1.5rem;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.1rem;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .eyebrow {
@@ -49,23 +47,81 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
     h1 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
       line-height: 1.2;
     }
     .meta {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1.1rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      flex-wrap: wrap;
+    }
+    .nav-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.58rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-arrow:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-pill {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #b9d5ca;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-pill.active {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent-dark);
+    }
+    .stage {
+      display: none;
+    }
+    .stage.active {
+      display: block;
     }
     .section-heading {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
-      margin: 2rem 0 0.9rem;
+      margin: 0.25rem 0 0.9rem;
     }
     .section-heading h2 {
       margin: 0;
@@ -214,7 +270,7 @@
       gap: 0.75rem;
       margin-top: 1rem;
     }
-    button {
+    button.action-btn {
       border: none;
       border-radius: 8px;
       padding: 0.75rem 1.25rem;
@@ -223,7 +279,7 @@
       cursor: pointer;
       transition: opacity 0.15s ease;
     }
-    button:hover { opacity: 0.92; }
+    button.action-btn:hover { opacity: 0.92; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-secondary { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #b9d5ca; }
     .btn-ghost { background: #eef1ef; color: var(--ink); }
@@ -267,7 +323,7 @@
     }
     .cert-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 0.75rem;
       margin-top: 1.1rem;
       text-align: left;
@@ -288,7 +344,7 @@
     }
     textarea.canvas-receipt {
       width: 100%;
-      min-height: 155px;
+      min-height: 145px;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.85rem;
@@ -304,9 +360,15 @@
       color: var(--accent-dark);
       min-height: 1.2em;
     }
+    .footer-arrows {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
     @media print {
       body { background: #fff; }
-      .section-heading, header, .cards-grid, .quiz-panel, .btn-row, textarea, .status-note { display: none !important; }
+      header, .nav-bar, .section-heading, .footer-arrows, .btn-row, textarea, .status-note { display: none !important; }
       .wrap { padding: 0; max-width: 100%; }
       .cert-panel { border: none; box-shadow: none; padding: 0; }
     }
@@ -317,153 +379,183 @@
     <header>
       <div class="eyebrow">CA 120 &bull; Principles of Foods 1 &bull; Allan Hancock College</div>
       <h1>Food Safety Lecture Cards, Quiz &amp; Canvas Completion Certificate</h1>
-      <div class="meta">Step 1: Review all 6 lecture cards &rarr; Step 2: Complete the 10-question ServSafe&reg; quiz &rarr; Step 3: Copy or print your completion certificate and submit it in Canvas.</div>
+      <div class="meta">Use the arrows to move between Lecture Cards, the 10-Question Quiz (100% / 10 of 10 required), and the Certificate of Completion.</div>
     </header>
 
-    <div class="section-heading">
-      <h2>Part 1: Lecture Cards</h2>
-      <span class="section-tag">6 Cards</span>
+    <nav class="nav-bar" aria-label="Section navigation">
+      <button type="button" class="nav-arrow" id="prevTopBtn" aria-label="Previous section">&larr; Previous</button>
+      <div class="nav-status">
+        <button type="button" class="nav-pill active" data-stage="0">Lecture Cards</button>
+        <button type="button" class="nav-pill" data-stage="1">10-Question Quiz</button>
+        <button type="button" class="nav-pill" data-stage="2">Completion Certificate</button>
+      </div>
+      <button type="button" class="nav-arrow" id="nextTopBtn" aria-label="Next section">Next &rarr;</button>
+    </nav>
+
+    <div class="stage active" id="stage-0">
+      <div class="section-heading">
+        <h2>Lecture Cards</h2>
+        <span class="section-tag">6 Cards</span>
+      </div>
+
+      <div class="cards-grid">
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 01 &bull; Certification</div>
+            <h3>California Law &amp; ServSafe&reg;</h3>
+            <ul>
+              <li><strong>30-Day Rule:</strong> Food handlers must have a valid card on file within 30 days of hire (CA SB 602).</li>
+              <li><strong>Food Handler:</strong> Front-line staff (40 questions, typically valid 3 years).</li>
+              <li><strong>Manager:</strong> Supervisors/chefs (90 questions, proctored, typically valid 5 years).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 02 &bull; Hazards</div>
+            <h3>Three Types of Contaminants</h3>
+            <ul>
+              <li><strong>Biological:</strong> Bacteria, viruses, parasites, and fungi (leading cause of illness).</li>
+              <li><strong>Chemical:</strong> Cleaners, sanitizers, polishes, or toxic metals.</li>
+              <li><strong>Physical:</strong> Glass, bone, plastic, metal, bandages, or chipped polish.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 03 &bull; Temperature</div>
+            <h3>Temperature Danger Zone</h3>
+            <p>Bacteria multiply rapidly between <strong>41&deg;F and 135&deg;F</strong>. Discard TCS food after a cumulative 4 hours in this zone.</p>
+            <div class="danger-bar">
+              <div class="cold">Cold<br />&le;41&deg;F</div>
+              <div class="dz">Danger Zone<br />41&deg;&ndash;135&deg;F</div>
+              <div class="hot">Hot<br />&ge;135&deg;F</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 04 &bull; Hygiene</div>
+            <h3>Handwashing &amp; Glove Use</h3>
+            <ul>
+              <li><strong>Sink Stock:</strong> Hot &amp; cold running water, soap, single-use towels/air dryer, and trash bin.</li>
+              <li><strong>Gloves:</strong> Wash hands first; never rinse, reuse, or blow into gloves; change between tasks or tears.</li>
+              <li><strong>Nails:</strong> Short, clean, no polish or false nails.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 05 &bull; Allergens</div>
+            <h3>Cross-Contamination &amp; Big Nine</h3>
+            <p>Always wash &amp; sanitize between raw meat and ready-to-eat prep. Heat does <strong>not</strong> destroy allergens.</p>
+            <div class="chips">
+              <span class="chip">Milk</span>
+              <span class="chip">Eggs</span>
+              <span class="chip">Fish</span>
+              <span class="chip">Shellfish</span>
+              <span class="chip">Tree Nuts</span>
+              <span class="chip">Peanuts</span>
+              <span class="chip">Wheat</span>
+              <span class="chip">Soy</span>
+              <span class="chip">Sesame</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lecture-card">
+          <div>
+            <div class="card-num">Card 06 &bull; Sanitation</div>
+            <h3>Cleaning vs. Sanitizing</h3>
+            <ul>
+              <li><strong>Cleaning:</strong> Removes visible food, grease, and soil with detergent &amp; water.</li>
+              <li><strong>Sanitizing:</strong> Reduces pathogens on a pre-cleaned surface to safe levels (chemical or &ge;171&deg;F heat).</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="footer-arrows">
+        <span></span>
+        <button type="button" class="nav-arrow" data-goto="1">Quiz &rarr;</button>
+      </div>
     </div>
 
-    <div class="cards-grid">
-      <article class="lecture-card">
-        <div>
-          <div class="card-num">Card 01 &bull; Certification</div>
-          <h3>California Law &amp; ServSafe&reg;</h3>
-          <ul>
-            <li><strong>30-Day Rule:</strong> Food handlers must have a valid card on file within 30 days of hire (CA SB 602).</li>
-            <li><strong>Food Handler:</strong> Front-line staff (40 questions, typically valid 3 years).</li>
-            <li><strong>Manager:</strong> Supervisors/chefs (90 questions, proctored, typically valid 5 years).</li>
-          </ul>
-        </div>
-      </article>
+    <div class="stage" id="stage-1">
+      <div class="section-heading">
+        <h2>10-Question Food Safety Quiz</h2>
+        <span class="section-tag" id="quizStatus">0 / 10 Answered &bull; 10/10 Required</span>
+      </div>
 
-      <article class="lecture-card">
-        <div>
-          <div class="card-num">Card 02 &bull; Hazards</div>
-          <h3>Three Types of Contaminants</h3>
-          <ul>
-            <li><strong>Biological:</strong> Bacteria, viruses, parasites, and fungi (leading cause of illness).</li>
-            <li><strong>Chemical:</strong> Cleaners, sanitizers, polishes, or toxic metals.</li>
-            <li><strong>Physical:</strong> Glass, bone, plastic, metal, bandages, or chipped polish.</li>
-          </ul>
+      <section class="quiz-panel">
+        <div class="student-bar">
+          <label class="field">
+            Student Full Name
+            <input type="text" id="studentName" placeholder="e.g., Jordan Alvarez" />
+          </label>
+          <label class="field">
+            Section / Lab Day (Optional)
+            <input type="text" id="studentSection" placeholder="e.g., CA 120 - Monday Lab" />
+          </label>
         </div>
-      </article>
 
-      <article class="lecture-card">
-        <div>
-          <div class="card-num">Card 03 &bull; Temperature</div>
-          <h3>Temperature Danger Zone</h3>
-          <p>Bacteria multiply rapidly between <strong>41&deg;F and 135&deg;F</strong>. Discard TCS food after a cumulative 4 hours in this zone.</p>
-          <div class="danger-bar">
-            <div class="cold">Cold<br />&le;41&deg;F</div>
-            <div class="dz">Danger Zone<br />41&deg;&ndash;135&deg;F</div>
-            <div class="hot">Hot<br />&ge;135&deg;F</div>
+        <form id="quizForm"></form>
+
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-primary" id="gradeBtn">Grade Quiz &amp; Check Certificate</button>
+          <button type="button" class="action-btn btn-ghost" id="resetBtn">Reset Answers</button>
+        </div>
+
+        <div class="score-banner" id="scoreBanner" role="status" aria-live="polite"></div>
+      </section>
+
+      <div class="footer-arrows">
+        <button type="button" class="nav-arrow" data-goto="0">&larr; Lecture Cards</button>
+        <button type="button" class="nav-arrow" data-goto="2">Certificate &rarr;</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage-2">
+      <div class="section-heading">
+        <h2>Certificate of Completion</h2>
+        <span class="section-tag" id="certBadge">100% (10/10) Required</span>
+      </div>
+
+      <section class="cert-panel">
+        <div class="certificate" id="certificateCard">
+          <div class="cert-kicker">Allan Hancock College &bull; Culinary Arts &amp; Hospitality</div>
+          <h3 class="cert-title">Certificate of Completion</h3>
+          <div>This certifies that</div>
+          <div class="cert-name" id="certName">Student Name</div>
+          <div>has completed the <strong>CA 120 Week 1 Food Safety Lecture &amp; Assessment</strong></div>
+          <div class="cert-grid">
+            <div class="cert-box"><span>Score</span><strong id="certScore">0 / 10 (0%)</strong></div>
+            <div class="cert-box"><span>Status</span><strong id="certStatus">100% (10/10) Required</strong></div>
+            <div class="cert-box"><span>Date</span><strong id="certDate">&mdash;</strong></div>
           </div>
         </div>
-      </article>
 
-      <article class="lecture-card">
-        <div>
-          <div class="card-num">Card 04 &bull; Hygiene</div>
-          <h3>Handwashing &amp; Glove Use</h3>
-          <ul>
-            <li><strong>Sink Stock:</strong> Hot &amp; cold running water, soap, single-use towels/air dryer, and trash bin.</li>
-            <li><strong>Gloves:</strong> Wash hands first; never rinse, reuse, or blow into gloves; change between tasks or tears.</li>
-            <li><strong>Nails:</strong> Short, clean, no polish or false nails.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="lecture-card">
-        <div>
-          <div class="card-num">Card 05 &bull; Allergens</div>
-          <h3>Cross-Contamination &amp; Big Nine</h3>
-          <p>Always wash &amp; sanitize between raw meat and ready-to-eat prep. Heat does <strong>not</strong> destroy allergens.</p>
-          <div class="chips">
-            <span class="chip">Milk</span>
-            <span class="chip">Eggs</span>
-            <span class="chip">Fish</span>
-            <span class="chip">Shellfish</span>
-            <span class="chip">Tree Nuts</span>
-            <span class="chip">Peanuts</span>
-            <span class="chip">Wheat</span>
-            <span class="chip">Soy</span>
-            <span class="chip">Sesame</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="lecture-card">
-        <div>
-          <div class="card-num">Card 06 &bull; Sanitation</div>
-          <h3>Cleaning vs. Sanitizing</h3>
-          <ul>
-            <li><strong>Cleaning:</strong> Removes visible food, grease, and soil with detergent &amp; water.</li>
-            <li><strong>Sanitizing:</strong> Reduces pathogens on a pre-cleaned surface to safe levels (chemical or &ge;171&deg;F heat).</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-
-    <div class="section-heading">
-      <h2>Part 2: 10-Question Food Safety Quiz</h2>
-      <span class="section-tag" id="quizStatus">0 / 10 Answered</span>
-    </div>
-
-    <section class="quiz-panel">
-      <div class="student-bar">
-        <label class="field">
-          Student Full Name
-          <input type="text" id="studentName" placeholder="e.g., Jordan Alvarez" />
+        <label class="field" style="margin-bottom:0.5rem;">
+          Copy-and-Paste Canvas Submission Summary
+          <textarea class="canvas-receipt" id="canvasSummary" readonly></textarea>
         </label>
-        <label class="field">
-          Section / Lab Day (Optional)
-          <input type="text" id="studentSection" placeholder="e.g., CA 120 - Monday Lab" />
-        </label>
-      </div>
 
-      <form id="quizForm"></form>
-
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="gradeBtn">Grade Quiz &amp; Generate Certificate</button>
-        <button type="button" class="btn-ghost" id="resetBtn">Reset Answers</button>
-      </div>
-
-      <div class="score-banner" id="scoreBanner" role="status" aria-live="polite"></div>
-    </section>
-
-    <div class="section-heading">
-      <h2>Part 3: Certificate of Completion (Canvas Submission)</h2>
-      <span class="section-tag" id="certBadge">Pending Quiz</span>
-    </div>
-
-    <section class="cert-panel">
-      <div class="certificate" id="certificateCard">
-        <div class="cert-kicker">Allan Hancock College &bull; Culinary Arts &amp; Hospitality</div>
-        <h3 class="cert-title">Certificate of Completion</h3>
-        <div>This certifies that</div>
-        <div class="cert-name" id="certName">Student Name</div>
-        <div>has completed the <strong>CA 120 Week 1 Food Safety Lecture &amp; Assessment</strong></div>
-        <div class="cert-grid">
-          <div class="cert-box"><span>Score</span><strong id="certScore">Not yet graded</strong></div>
-          <div class="cert-box"><span>Status</span><strong id="certStatus">Incomplete</strong></div>
-          <div class="cert-box"><span>Date</span><strong id="certDate">&mdash;</strong></div>
-          <div class="cert-box"><span>Verification Code</span><strong id="certCode">&mdash;</strong></div>
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-primary" id="copyBtn">Copy Canvas Summary</button>
+          <button type="button" class="action-btn btn-secondary" id="printBtn">Print / Save Certificate as PDF</button>
         </div>
-      </div>
+        <div class="status-note" id="copyStatus"></div>
+      </section>
 
-      <label class="field" style="margin-bottom:0.5rem;">
-        Copy-and-Paste Canvas Submission Summary
-        <textarea class="canvas-receipt" id="canvasSummary" readonly></textarea>
-      </label>
-
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="copyBtn">Copy Canvas Summary</button>
-        <button type="button" class="btn-secondary" id="printBtn">Print / Save Certificate as PDF</button>
+      <div class="footer-arrows">
+        <button type="button" class="nav-arrow" data-goto="1">&larr; Quiz</button>
+        <span></span>
       </div>
-      <div class="status-note" id="copyStatus"></div>
-    </section>
+    </div>
   </div>
 
   <script>
@@ -575,6 +667,31 @@
       }
     ];
 
+    const STAGES = ["stage-0", "stage-1", "stage-2"];
+    let currentStage = 0;
+
+    function goToStage(idx) {
+      currentStage = Math.max(0, Math.min(STAGES.length - 1, idx));
+      STAGES.forEach((id, i) => {
+        document.getElementById(id).classList.toggle("active", i === currentStage);
+      });
+      document.querySelectorAll(".nav-pill").forEach((pill, i) => {
+        pill.classList.toggle("active", i === currentStage);
+      });
+      document.getElementById("prevTopBtn").disabled = currentStage === 0;
+      document.getElementById("nextTopBtn").disabled = currentStage === STAGES.length - 1;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("prevTopBtn").addEventListener("click", () => goToStage(currentStage - 1));
+    document.getElementById("nextTopBtn").addEventListener("click", () => goToStage(currentStage + 1));
+    document.querySelectorAll(".nav-pill").forEach(pill => {
+      pill.addEventListener("click", () => goToStage(Number(pill.dataset.stage)));
+    });
+    document.querySelectorAll(".footer-arrows .nav-arrow").forEach(btn => {
+      btn.addEventListener("click", () => goToStage(Number(btn.dataset.goto)));
+    });
+
     const form = document.getElementById("quizForm");
     const letters = ["A", "B", "C", "D"];
 
@@ -597,33 +714,24 @@
       QUESTIONS.forEach((_, idx) => {
         if (document.querySelector(`input[name="q${idx}"]:checked`)) count++;
       });
-      document.getElementById("quizStatus").textContent = `${count} / ${QUESTIONS.length} Answered`;
+      document.getElementById("quizStatus").textContent = `${count} / ${QUESTIONS.length} Answered • 10/10 Required`;
       return count;
     }
 
     form.addEventListener("change", updateAnsweredCount);
-
-    function makeCode(name, score) {
-      const clean = (name || "AHC").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 4) || "AHC";
-      const now = new Date();
-      const stamp = `${now.getFullYear().toString().slice(-2)}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}`;
-      return `CA120-${clean}-${score}0-${stamp}`;
-    }
 
     function updateCertificate(score, total, passed) {
       const rawName = document.getElementById("studentName").value.trim() || "Student Name";
       const section = document.getElementById("studentSection").value.trim() || "CA 120 (Principles of Foods 1)";
       const pct = Math.round((score / total) * 100);
       const dateStr = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-      const code = makeCode(rawName, score);
-      const statusText = passed ? "PASSED (70%+)" : "NEEDS REVIEW (<70%)";
+      const statusText = passed ? "PASSED — 100% (10/10)" : "100% (10/10) REQUIRED";
 
       document.getElementById("certName").textContent = rawName;
       document.getElementById("certScore").textContent = `${score} / ${total} (${pct}%)`;
       document.getElementById("certStatus").textContent = statusText;
       document.getElementById("certDate").textContent = dateStr;
-      document.getElementById("certCode").textContent = code;
-      document.getElementById("certBadge").textContent = passed ? "Verified Pass" : "Retry Needed";
+      document.getElementById("certBadge").textContent = passed ? "100% (10/10) Met" : "100% (10/10) Required";
 
       document.getElementById("canvasSummary").value = [
         "ALLAN HANCOCK COLLEGE — CA 120 COMPLETION RECEIPT",
@@ -632,8 +740,7 @@
         `Module: Week 1 Food Safety Lecture Cards & 10-Question Quiz`,
         `Score: ${score}/${total} (${pct}%)`,
         `Status: ${statusText}`,
-        `Date: ${dateStr}`,
-        `Verification Code: ${code}`
+        `Date: ${dateStr}`
       ].join("\n");
     }
 
@@ -662,15 +769,14 @@
       });
 
       const pct = Math.round((score / QUESTIONS.length) * 100);
-      const passed = pct >= 70;
+      const passed = score === QUESTIONS.length;
       const banner = document.getElementById("scoreBanner");
       banner.className = `score-banner ${passed ? "pass" : "fail"}`;
       banner.textContent = passed
-        ? `Quiz Complete: ${score} / ${QUESTIONS.length} (${pct}%) — Certificate ready to copy or print for Canvas.`
-        : `Quiz Complete: ${score} / ${QUESTIONS.length} (${pct}%) — Aim for 70% or higher, then copy/print your receipt.`;
+        ? `Quiz Complete: ${score} / ${QUESTIONS.length} (${pct}%) — Certificate unlocked. Use Next → to copy or print for Canvas.`
+        : `Quiz Complete: ${score} / ${QUESTIONS.length} (${pct}%) — 100% (10/10) is required to earn the completion certificate.`;
 
       updateCertificate(score, QUESTIONS.length, passed);
-      document.getElementById("certificateCard").scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
@@ -681,7 +787,10 @@
       });
       document.getElementById("scoreBanner").className = "score-banner";
       document.getElementById("canvasSummary").value = "";
-      document.getElementById("certBadge").textContent = "Pending Quiz";
+      document.getElementById("certScore").textContent = "0 / 10 (0%)";
+      document.getElementById("certStatus").textContent = "100% (10/10) Required";
+      document.getElementById("certDate").textContent = "—";
+      document.getElementById("certBadge").textContent = "100% (10/10) Required";
       updateAnsweredCount();
     });
 
@@ -689,7 +798,7 @@
       const summary = document.getElementById("canvasSummary").value;
       const status = document.getElementById("copyStatus");
       if (!summary) {
-        status.textContent = "Grade the quiz first to generate your Canvas submission summary.";
+        status.textContent = "Score 10/10 on the quiz first to generate your Canvas submission summary.";
         return;
       }
       try {
