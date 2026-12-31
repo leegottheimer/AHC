@@ -1,278 +1,262 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.3">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Introduction Activity</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1e3a8a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #e0f2fe;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    header {
+      max-width: 960px;
+      margin: 0 auto 20px auto;
+    }
+
+    h1 { font-size: 1.5rem; margin: 0 0 6px 0; color: var(--primary); }
+    p.subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    textarea { resize: vertical; min-height: 68px; }
+
+    /* Live Preview Card */
+    .preview-card {
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      background: linear-gradient(to bottom right, #ffffff, #f0f9ff);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .preview-name { font-size: 1.35rem; font-weight: 700; margin: 0; }
+    .preview-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+
+    .preview-item { margin-bottom: 10px; }
+    .preview-label { font-weight: 700; font-size: 0.85rem; color: var(--primary); }
+    .preview-text { margin: 2px 0 0 0; font-size: 0.95rem; white-space: pre-wrap; }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button:hover { background: var(--primary-hover); }
+    button.secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    button.secondary:hover { background: var(--accent); }
+
+    .status {
+      font-size: 0.85rem;
+      color: #15803d;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    /* Clean Print / Save as PDF styling */
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .input-panel, .actions, .status { display: none !important; }
+      .container { display: block; }
+      .panel { border: none; box-shadow: none; padding: 0; }
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Course Introduction Activity&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--primary: #1e40af;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--primary-hover: #1e3a8a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg: #f8fafc;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--card: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--muted: #475569;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--border: #cbd5e1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--accent: #e0f2fe;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 960px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 768px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.container { grid-template-columns: 1fr; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 960px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto 20px auto;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1 { font-size: 1.5rem; margin: 0 0 6px 0; color: var(--primary); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>p.subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.panel {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 2px 6px rgba(0,0,0,0.04);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.form-group { margin-bottom: 14px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>input[type="text"], select, textarea {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 9px 11px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: inherit;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>input:focus, select:focus, textarea:focus {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>outline: 2px solid var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: transparent;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>textarea { resize: vertical; min-height: 68px; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Live Preview Card */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.preview-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(to bottom right, #ffffff, #f0f9ff);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.badge {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--accent);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 3px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.preview-name { font-size: 1.35rem; font-weight: 700; margin: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.preview-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.preview-item { margin-bottom: 10px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.preview-label { font-weight: 700; font-size: 0.85rem; color: var(--primary); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.preview-text { margin: 2px 0 0 0; font-size: 0.95rem; white-space: pre-wrap; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.actions {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.15s;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>button:hover { background: var(--primary-hover); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>button.secondary {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--primary);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>button.secondary:hover { background: var(--accent); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.status {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #15803d;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>min-height: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Clean Print / Save as PDF styling */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media print {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>body { background: #fff; padding: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>header, .input-panel, .actions, .status { display: none !important; }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.container { display: block; }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.panel { border: none; box-shadow: none; padding: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Welcome! Build Your Class Intro Card&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="subtitle"&gt;Fill in the prompts on the left to build your live introduction card. When you're finished, copy your text to post in our Canvas Discussion or save as a PDF.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Left Column: Student Inputs --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="panel input-panel" aria-label="Introduction Form"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="nameInput"&gt;Preferred Name &amp; Pronouns&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text" id="nameInput" placeholder="e.g., Alex Rivera (they/them)" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="focusInput"&gt;Major, Career Goal, or Area of Interest&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text" id="focusInput" placeholder="e.g., Hospitality Management / Pastry Arts" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="goalInput"&gt;1. What is one skill or topic you hope to master in this course?&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea id="goalInput" placeholder="Share what you're most excited to learn..."&gt;&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="funFactInput"&gt;2. Share a favorite food, hobby, or fun fact about yourself:&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea id="funFactInput" placeholder="Something that helps classmates get to know you..."&gt;&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="icebreakerSelect"&gt;3. Quick Icebreaker Pick:&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="icebreakerSelect"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="Early bird who loves mornings"&gt;Early bird who loves mornings&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="Night owl who does best work late"&gt;Night owl who does best work late&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="Coffee or tea required before talking"&gt;Coffee or tea required before talking&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="Always planning the next trip or adventure"&gt;Always planning the next trip or adventure&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Right Column: Live Output &amp; Submission Tools --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="panel" aria-label="Live Introduction Preview"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="preview-card" id="cardPreview"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="badge"&gt;Week 1 Class Introduction&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="preview-name" id="outName"&gt;Your Name Here&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="preview-meta" id="outFocus"&gt;Your Major or Goal&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="preview-item"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="preview-label"&gt;Course Goal:&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="preview-text" id="outGoal"&gt;Your course goal will appear here as you type...&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="preview-item"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="preview-label"&gt;About Me:&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="preview-text" id="outFunFact"&gt;Your hobby or fun fact will appear here...&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="preview-item"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="preview-label"&gt;Vibe Check:&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="preview-text" id="outIcebreaker"&gt;Early bird who loves mornings&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" id="copyBtn"&gt;Copy Text for Canvas&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="secondary" onclick="window.print()"&gt;Print / Save as PDF&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="status" id="statusMsg" role="status" aria-live="polite"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const fields = [</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ input: 'nameInput', output: 'outName', fallback: 'Your Name Here' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ input: 'focusInput', output: 'outFocus', fallback: 'Your Major or Goal' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ input: 'goalInput', output: 'outGoal', fallback: 'Your course goal will appear here as you type...' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ input: 'funFactInput', output: 'outFunFact', fallback: 'Your hobby or fun fact will appear here...' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ input: 'icebreakerSelect', output: 'outIcebreaker', fallback: '' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>fields.forEach(({ input, output, fallback }) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const el = document.getElementById(input);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const out = document.getElementById(output);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>el.addEventListener('input', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>out.textContent = el.value.trim() || fallback;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('copyBtn').addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const name = document.getElementById('outName').textContent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const focus = document.getElementById('outFocus').textContent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const goal = document.getElementById('outGoal').textContent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const funFact = document.getElementById('outFunFact').textContent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const vibe = document.getElementById('outIcebreaker').textContent;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const formattedText =<span class="Apple-converted-space"> </span></p>
-<p class="p1">`Hi everyone! I'm ${name} (${focus}).</p>
-<p class="p2"><br></p>
-<p class="p1">• Course Goal: ${goal}</p>
-<p class="p1">• About Me: ${funFact}</p>
-<p class="p1">• Quick Vibe Check: ${vibe}`;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>navigator.clipboard.writeText(formattedText).then(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const status = document.getElementById('statusMsg');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>status.textContent = 'Copied! Paste this directly into your Canvas Discussion reply.';</p>
-<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; { status.textContent = ''; }, 4000);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+  <header>
+    <h1>Welcome! Build Your Class Intro Card</h1>
+    <p class="subtitle">Fill in the prompts on the left to build your live introduction card. When you're finished, copy your text to post in our Canvas Discussion or save as a PDF.</p>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: Student Inputs -->
+    <section class="panel input-panel" aria-label="Introduction Form">
+      <div class="form-group">
+        <label for="nameInput">Preferred Name & Pronouns</label>
+        <input type="text" id="nameInput" placeholder="e.g., Alex Rivera (they/them)" />
+      </div>
+
+      <div class="form-group">
+        <label for="focusInput">Major, Career Goal, or Area of Interest</label>
+        <input type="text" id="focusInput" placeholder="e.g., Hospitality Management / Pastry Arts" />
+      </div>
+
+      <div class="form-group">
+        <label for="goalInput">1. What is one skill or topic you hope to master in this course?</label>
+        <textarea id="goalInput" placeholder="Share what you're most excited to learn..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="funFactInput">2. Share a favorite food, hobby, or fun fact about yourself:</label>
+        <textarea id="funFactInput" placeholder="Something that helps classmates get to know you..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="icebreakerSelect">3. Quick Icebreaker Pick:</label>
+        <select id="icebreakerSelect">
+          <option value="Early bird who loves mornings">Early bird who loves mornings</option>
+          <option value="Night owl who does best work late">Night owl who does best work late</option>
+          <option value="Coffee or tea required before talking">Coffee or tea required before talking</option>
+          <option value="Always planning the next trip or adventure">Always planning the next trip or adventure</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Output & Submission Tools -->
+    <section class="panel" aria-label="Live Introduction Preview">
+      <div class="preview-card" id="cardPreview">
+        <span class="badge">Week 1 Class Introduction</span>
+        <h2 class="preview-name" id="outName">Your Name Here</h2>
+        <div class="preview-meta" id="outFocus">Your Major or Goal</div>
+
+        <div class="preview-item">
+          <div class="preview-label">Course Goal:</div>
+          <p class="preview-text" id="outGoal">Your course goal will appear here as you type...</p>
+        </div>
+
+        <div class="preview-item">
+          <div class="preview-label">About Me:</div>
+          <p class="preview-text" id="outFunFact">Your hobby or fun fact will appear here...</p>
+        </div>
+
+        <div class="preview-item">
+          <div class="preview-label">Vibe Check:</div>
+          <p class="preview-text" id="outIcebreaker">Early bird who loves mornings</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="copyBtn">Copy Text for Canvas</button>
+        <button type="button" class="secondary" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="status" id="statusMsg" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    const fields = [
+      { input: 'nameInput', output: 'outName', fallback: 'Your Name Here' },
+      { input: 'focusInput', output: 'outFocus', fallback: 'Your Major or Goal' },
+      { input: 'goalInput', output: 'outGoal', fallback: 'Your course goal will appear here as you type...' },
+      { input: 'funFactInput', output: 'outFunFact', fallback: 'Your hobby or fun fact will appear here...' },
+      { input: 'icebreakerSelect', output: 'outIcebreaker', fallback: '' }
+    ];
+
+    fields.forEach(({ input, output, fallback }) => {
+      const el = document.getElementById(input);
+      const out = document.getElementById(output);
+      el.addEventListener('input', () => {
+        out.textContent = el.value.trim() || fallback;
+      });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const name = document.getElementById('outName').textContent;
+      const focus = document.getElementById('outFocus').textContent;
+      const goal = document.getElementById('outGoal').textContent;
+      const funFact = document.getElementById('outFunFact').textContent;
+      const vibe = document.getElementById('outIcebreaker').textContent;
+
+      const formattedText = 
+`Hi everyone! I'm ${name} (${focus}).
+
+• Course Goal: ${goal}
+• About Me: ${funFact}
+• Quick Vibe Check: ${vibe}`;
+
+      navigator.clipboard.writeText(formattedText).then(() => {
+        const status = document.getElementById('statusMsg');
+        status.textContent = 'Copied! Paste this directly into your Canvas Discussion reply.';
+        setTimeout(() => { status.textContent = ''; }, 4000);
+      });
+    });
+  </script>
 </body>
 </html>
