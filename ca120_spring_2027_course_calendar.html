@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CA 120 – Spring 2027 Course Calendar</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-light: #2b4f82;
+      --accent: #b85d19;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6675;
+      --border: #dfe4ea;
+      --holiday-bg: #f2f4f7;
+      --holiday-text: #64748b;
+      --final-bg: #fff6ed;
+      --final-border: #e6a96b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin: 0 0 6px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    header .meta {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      opacity: 0.92;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 32px;
+      background: #fafbfc;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .table-wrap {
+      padding: 12px 24px 28px 24px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 12px 14px;
+      background: #f1f4f8;
+      color: var(--primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:not(.holiday):not(.final):hover {
+      background: #f9fbfd;
+    }
+
+    .col-week {
+      width: 85px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .col-date {
+      width: 120px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .col-topic {
+      color: var(--text);
+    }
+
+    tr.holiday td {
+      background: var(--holiday-bg);
+      color: var(--holiday-text);
+      font-style: italic;
+    }
+
+    tr.holiday .col-week,
+    tr.holiday .col-date {
+      color: var(--holiday-text);
+      font-weight: 600;
+    }
+
+    tr.holiday .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-style: normal;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #e2e8f0;
+      color: #475569;
+      border-radius: 999px;
+    }
+
+    tr.final td {
+      background: var(--final-bg);
+      border-top: 1px solid var(--final-border);
+      border-bottom: 1px solid var(--final-border);
+    }
+
+    tr.final .col-topic {
+      font-weight: 700;
+      color: #8a4310;
+    }
+
+    tr.final .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #f6d5b0;
+      color: #7a380a;
+      border-radius: 999px;
+    }
+
+    footer {
+      padding: 16px 32px;
+      background: #fafbfc;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 8px;
+      }
+      header, .toolbar, footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .table-wrap {
+        padding: 8px 12px 20px 12px;
+      }
+      .col-week {
+        width: 60px;
+      }
+      .col-date {
+        width: 90px;
+      }
+      tbody td, thead th {
+        padding: 10px 8px;
+        font-size: 0.88rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      .toolbar {
+        display: none;
+      }
+      header {
+        background: var(--primary) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 18px 24px;
+      }
+      tbody td {
+        padding: 8px 12px;
+      }
+      tr.holiday td, tr.final td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="eyebrow">Allan Hancock College &bull; Culinary Arts</p>
+      <h1>CA 120: Principles of Foods 1 &mdash; Course Calendar</h1>
+      <div class="meta">
+        <span><strong>Term:</strong> Spring 2027</span>
+        <span><strong>Instructor:</strong> Chef Lee Gottheimer</span>
+        <span><strong>Duration:</strong> 16 Weeks</span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span>Schedule is subject to adjustment by the instructor as needed.</span>
+      <button class="print-btn" onclick="window.print()">Print Calendar</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-week">Week</th>
+            <th class="col-date">Date</th>
+            <th class="col-topic">Topics / Textbook Chapters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-week">1</td>
+            <td class="col-date">25-Jan</td>
+            <td class="col-topic">Orientation &ndash; Sanitation</td>
+          </tr>
+          <tr>
+            <td class="col-week">2</td>
+            <td class="col-date">1-Feb</td>
+            <td class="col-topic">Knife Skills</td>
+          </tr>
+          <tr>
+            <td class="col-week">3</td>
+            <td class="col-date">8-Feb</td>
+            <td class="col-topic">Ratatouille</td>
+          </tr>
+          <tr class="holiday">
+            <td class="col-week">&mdash;</td>
+            <td class="col-date">15-Feb</td>
+            <td class="col-topic">COLLEGE HOLIDAY &ndash; NO CLASS <span class="badge">No Class</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">4</td>
+            <td class="col-date">22-Feb</td>
+            <td class="col-topic">Emulsions &ndash; Mayo, Dressings</td>
+          </tr>
+          <tr>
+            <td class="col-week">5</td>
+            <td class="col-date">1-Mar</td>
+            <td class="col-topic">Pickles</td>
+          </tr>
+          <tr>
+            <td class="col-week">6</td>
+            <td class="col-date">8-Mar</td>
+            <td class="col-topic">Breakfast</td>
+          </tr>
+          <tr>
+            <td class="col-week">7</td>
+            <td class="col-date">15-Mar</td>
+            <td class="col-topic">Stocks / Sauces</td>
+          </tr>
+          <tr class="holiday">
+            <td class="col-week">&mdash;</td>
+            <td class="col-date">22-Mar</td>
+            <td class="col-topic">SPRING RECESS &ndash; NO CLASS <span class="badge">No Class</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">8</td>
+            <td class="col-date">29-Mar</td>
+            <td class="col-topic">Soups</td>
+          </tr>
+          <tr>
+            <td class="col-week">9</td>
+            <td class="col-date">5-Apr</td>
+            <td class="col-topic">Pasta</td>
+          </tr>
+          <tr>
+            <td class="col-week">10</td>
+            <td class="col-date">12-Apr</td>
+            <td class="col-topic">Pizza</td>
+          </tr>
+          <tr>
+            <td class="col-week">11</td>
+            <td class="col-date">19-Apr</td>
+            <td class="col-topic">Starches</td>
+          </tr>
+          <tr>
+            <td class="col-week">12</td>
+            <td class="col-date">26-Apr</td>
+            <td class="col-topic">Chicken / Poultry</td>
+          </tr>
+          <tr>
+            <td class="col-week">13</td>
+            <td class="col-date">3-May</td>
+            <td class="col-topic">Meat</td>
+          </tr>
+          <tr>
+            <td class="col-week">14</td>
+            <td class="col-date">10-May</td>
+            <td class="col-topic">Fish</td>
+          </tr>
+          <tr class="final">
+            <td class="col-week">15</td>
+            <td class="col-date">17-May</td>
+            <td class="col-topic">Final <span class="badge">Exam</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">16</td>
+            <td class="col-date">24-May</td>
+            <td class="col-topic">Cleanup</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      CA 120 Spring 2027 &bull; Allan Hancock College Culinary Arts Program
+    </footer>
+  </div>
+</body>
+</html>
