@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CA 120 Spring 2027 Course Calendar</title>
+  <style>
+    /* Design tokens & Canvas-friendly reset */
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-muted: #f2f4f1;
+      --ink: #1e293b;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #d8dee4;
+      --sage-bg: #edf4ee;
+      --sage-border: #b7d1bc;
+      --sage-ink: #24472b;
+      --sage-accent: #3b6e47;
+      --terra-bg: #fdf1ed;
+      --terra-border: #efc2b4;
+      --terra-ink: #8f2d16;
+      --amber-bg: #fff8eb;
+      --amber-border: #f3d59b;
+      --amber-ink: #7c4a03;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .header {
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sage-ink);
+      background: var(--sage-bg);
+      border: 1px solid var(--sage-border);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3.2vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .canvas-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid #e2e8f0;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      width: 100%;
+    }
+
+    .btn-print {
+      appearance: none;
+      border: 1px solid var(--sage-accent);
+      background: var(--sage-accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--sage-ink);
+    }
+
+    .btn-print:active {
+      transform: translateY(1px);
+    }
+
+    /* Callout Banner for Participation Points */
+    .callout {
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--sage-bg);
+      border: 1.5px solid var(--sage-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .callout-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sage-ink);
+    }
+
+    .callout-text {
+      margin: 0;
+      font-size: 13.8px;
+      color: #263d2b;
+      max-width: 720px;
+    }
+
+    .callout-metrics {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 112px;
+    }
+
+    .metric-val {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--sage-ink);
+      line-height: 1.15;
+    }
+
+    .metric-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--sage-accent);
+      color: var(--sage-ink);
+      background: var(--sage-bg);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-sage { background: var(--sage-accent); }
+    .dot-terra { background: #c2410c; }
+    .dot-amber { background: #d97706; }
+
+    /* Table */
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.8px;
+    }
+
+    thead th {
+      background: var(--surface-muted);
+      color: var(--sage-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e6eaee;
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.row-participation {
+      background: #f6fbf7;
+    }
+
+    tbody tr.row-holiday {
+      background: var(--amber-bg);
+    }
+
+    tbody tr.row-exam {
+      background: var(--terra-bg);
+    }
+
+    tbody tr.row-exam.row-participation {
+      background: linear-gradient(90deg, var(--terra-bg) 0%, #f6fbf7 100%);
+    }
+
+    tbody tr.is-hidden {
+      display: none;
+    }
+
+    .week-cell {
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .date-cell {
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .topic-title {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .topic-meta {
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      margin-top: 7px;
+      border: 1px solid transparent;
+    }
+
+    .badge-pts {
+      background: var(--sage-bg);
+      color: var(--sage-ink);
+      border-color: var(--sage-border);
+    }
+
+    .badge-exam {
+      background: #fee2e2;
+      color: var(--terra-ink);
+      border-color: var(--terra-border);
+      margin-top: 0;
+      margin-bottom: 5px;
+    }
+
+    .badge-holiday {
+      background: #fef3c7;
+      color: var(--amber-ink);
+      border-color: var(--amber-border);
+      margin-top: 0;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      padding: 22px 24px;
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .summary-card h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #0f172a;
+    }
+
+    .summary-note {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .pts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .pts-item {
+      background: var(--sage-bg);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .pts-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sage-ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pts-pill {
+      background: var(--surface);
+      border: 1px solid var(--sage-border);
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+    }
+
+    .pts-date {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .pts-lab {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .summary-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13.5px;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-meta {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      padding-top: 4px;
+    }
+
+    /* Error / status banner */
+    .status-msg {
+      display: none;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px 10px 28px;
+      }
+      .header, .summary-card, .callout {
+        padding: 18px 16px;
+      }
+      thead th, tbody td {
+        padding: 11px 12px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 10.5pt;
+      }
+      .wrap {
+        max-width: 100%;
+        gap: 10px;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card, .callout {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      tr, .pts-item {
+        break-inside: avoid;
+      }
+      tbody tr.is-hidden {
+        display: table-row;
+      }
+      thead {
+        display: table-header-group;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Header -->
+    <header class="card header">
+      <div>
+        <div class="eyebrow">Canvas Syllabus &middot; Course Schedule</div>
+        <h1>CA 120 Spring 2027 Course Calendar</h1>
+        <p class="subtitle">January 25 – May 24 &middot; 16 Instructional Weeks + 2 Breaks</p>
+      </div>
+      <div class="no-print">
+        <button type="button" class="btn-print" id="print-btn">Print Calendar</button>
+      </div>
+      <div class="canvas-note">
+        <strong>Canvas Reminder:</strong> Review Canvas regularly for supplementary announcements, readings, and lab prep materials.
+      </div>
+    </header>
+
+    <!-- Participation Points Priority Banner -->
+    <section class="callout" aria-label="Participation points overview">
+      <div>
+        <h2 class="callout-title">Do Not Miss These 5 Participation Lab Days</h2>
+        <p class="callout-text">
+          Overall Participation Points for CA 120 = <strong>100 points</strong>. Each of the five highlighted lab days
+          (<strong>Weeks 2, 4, 7, 12, and 16</strong>) is worth <strong>10 points</strong>, accounting for
+          <strong>50 of the 100 overall participation points</strong>.
+        </p>
+      </div>
+      <div class="callout-metrics">
+        <div class="metric">
+          <span class="metric-val">10 pts</span>
+          <span class="metric-lbl">Per Lab Day</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">50 / 100</span>
+          <span class="metric-lbl">Featured Labs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Controls & Legend -->
+    <div class="toolbar no-print">
+      <div class="filters" role="group" aria-label="Filter schedule rows">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Weeks</button>
+        <button type="button" class="filter-btn" data-filter="participation" aria-pressed="false">Participation Days</button>
+        <button type="button" class="filter-btn" data-filter="exam" aria-pressed="false">Exams</button>
+        <button type="button" class="filter-btn" data-filter="holiday" aria-pressed="false">Holidays/Breaks</button>
+      </div>
+      <div class="legend" aria-label="Color legend">
+        <span class="legend-item"><span class="dot dot-sage"></span>10-Pt Participation Lab</span>
+        <span class="legend-item"><span class="dot dot-terra"></span>Exam</span>
+        <span class="legend-item"><span class="dot dot-amber"></span>No Class</span>
+      </div>
+    </div>
+
+    <!-- Schedule Table -->
+    <section class="card table-card" aria-label="Course schedule table">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Week</th>
+              <th scope="col">Date</th>
+              <th scope="col">Lecture Topic (Canvas)</th>
+              <th scope="col">Lab / Demonstration</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody">
+            <tr data-types="regular">
+              <td class="week-cell">Week 1</td>
+              <td class="date-cell">25-Jan</td>
+              <td>
+                <div class="topic-title">Orientation</div>
+                <div class="topic-meta">Course Expectations, Safety/Sanitation, Syllabus, Reading: TCP Chapters 1 &amp; 2</div>
+              </td>
+              <td>
+                <div class="topic-title">Kitchen Orientation</div>
+                <div class="topic-meta">Personal Introduction, Program Overview, Lab Tour, Chef Coat Borrow Form, Canvas Review, Safety/Sanitation</div>
+              </td>
+            </tr>
+
+            <tr class="row-participation" data-types="participation">
+              <td class="week-cell">Week 2</td>
+              <td class="date-cell">1-Feb</td>
+              <td>
+                <div class="topic-title">Knife Skills</div>
+                <div class="topic-meta">Reading: TCP Chapter 3 &amp; 11</div>
+              </td>
+              <td>
+                <div class="topic-meta">Safety Review (Kahoot), Knife Sharpening/Care, Knife Cuts (mirepoix)</div>
+                <span class="badge badge-pts">10 pts participation lab</span>
+              </td>
+            </tr>
+
+            <tr data-types="regular">
+              <td class="week-cell">Week 3</td>
+              <td class="date-cell">8-Feb</td>
+              <td>
+                <div class="topic-title">Vegetables</div>
+                <div class="topic-meta">Reading: TCP Chapter 17</div>
+              </td>
+              <td>
+                <div class="topic-meta">Ratatouille, Vegetable Summer Rolls</div>
+              </td>
+            </tr>
+
+            <tr class="row-holiday" data-types="holiday">
+              <td class="week-cell">—</td>
+              <td class="date-cell">15-Feb</td>
+              <td>
+                <span class="badge badge-holiday">President's Day - No Class</span>
+              </td>
+              <td>
+                <div class="topic-title">Extra Credit Opportunities</div>
+                <div class="topic-meta">Optional Canvas extra credit module and submission available</div>
+              </td>
+            </tr>
+
+            <tr class="row-participation" data-types="participation">
+              <td class="week-cell">Week 4</td>
+              <td class="date-cell">22-Feb</td>
+              <td>
+                <div class="topic-title">Emulsions – Mayo, Dressings</div>
+                <div class="topic-meta">Reading: TCP Chapter 13</div>
+              </td>
+              <td>
+                <div class="topic-meta">Mayo, Vinaigrettes, Hummus, Chicken Salad</div>
+                <span class="badge badge-pts">10 pts participation lab</span>
+              </td>
+            </tr>
+
+            <tr data-types="regular">
+              <td class="week-cell">Week 5</td>
+              <td class="date-cell">1-Mar</td>
+              <td>
+                <div class="topic-title">Pickles &amp; Preservation</div>
+                <div class="topic-meta">Reading: TCP Chapter 6</div>
+              </td>
+              <td>
+                <div class="topic-meta">Quick-Pickled Vegetables, Napa Kimchi, Hot Sauce</div>
+              </td>
+            </tr>
+
+            <tr data-types="regular">
+              <td class="week-cell">Week 6</td>
+              <td class="date-cell">8-Mar</td>
+              <td>
+                <div class="topic-title">Breakfast</div>
+                <div class="topic-meta">Reading: TCP Chapter 23</div>
+              </td>
+              <td>
+                <div class="topic-meta">Egg Cooking, Hollandaise, Pancakes, Hash Browns</div>
+              </td>
+            </tr>
+
+            <tr class="row-participation" data-types="participation">
+              <td class="week-cell">Week 7</td>
+              <td class="date-cell">15-Mar</td>
+              <td>
+                <div class="topic-title">Stocks / Sauces</div>
+                <div class="topic-meta">Reading: TCP Chapter 18</div>
+              </td>
+              <td>
+                <div class="topic-meta">Preparing Stocks, Mother Sauces, Pestos, Butter Sauce</div>
+                <span class="badge badge-pts">10 pts participation lab</span>
+              </td>
+            </tr>
+
+            <tr class="row-holiday" data-types="holiday">
+              <td class="week-cell">—</td>
+              <td class="date-cell">22-Mar</td>
+              <td>
+                <span class="badge badge-holiday">SPRING RECESS – NO CLASS</span>
+              </td>
+              <td>
+                <div class="topic-title">Extra Credit Opportunities</div>
+                <div class="topic-meta">Optional Canvas extra credit module and submission available</div>
+              </td>
+            </tr>
+
+            <tr data-types="regular">
+              <td class="week-cell">Week 8</td>
+              <td class="date-cell">29-Mar</td>
+              <td>
+                <div class="topic-title">Cooking Principles</div>
+                <div class="topic-meta">Reading: TCP Chapter 12</div>
+              </td>
+              <td>
+                <div class="topic-title">Soups</div>
+                <div class="topic-meta">Minestrone, Tomato Soup, Tortilla Soup</div>
+              </td>
+            </tr>
+
+            <tr class="row-exam" data-types="exam">
+              <td class="week-cell">Week 9</td>
+              <td class="date-cell">5-Apr</td>
+              <td>
+                <span class="badge badge-exam">Mid Term Exam</span>
+                <div class="topic-title">Pasta Recipes</div>
+              </td>
+              <td>
+                <div class="topic-title">Fresh Pasta Dough</div>
+                <div class="topic-meta">Spaghetti/Fettucine, Cavatelli/Gnocchi, Cooking Techniques, Cream Sauce, Pesto, Tomato Sauce</div>
+              </td>
+            </tr>
+
+            <tr data-types="regular">
+              <td class="week-cell">Week 10</td>
+              <td class="date-cell">12-Apr</td>
+              <td>
+                <div class="topic-title">Pizza</div>
+                <div class="topic-meta">Reading: TCP Chapter 15</div>
+              </td>
+              <td>
+                <div class="topic-title">Pizza Party</div>
+                <div class="topic-meta">Portioning/Rolling Dough, Topping Pizza, Cleanup</div>
+              </td>
+            </tr>
+
+            <tr data-types="regular">
+              <td class="week-cell">Week 11</td>
+              <td class="date-cell">19-Apr</td>
+              <td>
+                <div class="topic-title">Starches</div>
+                <div class="topic-meta">Reading: TCP Chapter 19</div>
+              </td>
+              <td>
+                <div class="topic-meta">Twice-Baked Potatoes, Risotto, Kimchi Fried Rice</div>
+              </td>
+            </tr>
+
+            <tr class="row-participation" data-types="participation">
+              <td class="week-cell">Week 12</td>
+              <td class="date-cell">26-Apr</td>
+              <td>
+                <div class="topic-title">Chicken / Poultry</div>
+                <div class="topic-meta">Reading: TCP Chapter 20</div>
+              </td>
+              <td>
+                <div class="topic-title">Chicken Fabrication</div>
+                <div class="topic-meta">Saving bones for stock, Fried Chicken</div>
+                <span class="badge badge-pts">10 pts participation lab</span>
+              </td>
+            </tr>
+
+            <tr data-types="regular">
+              <td class="week-cell">Week 13</td>
+              <td class="date-cell">3-May</td>
+              <td>
+                <div class="topic-title">Meat</div>
+                <div class="topic-meta">Reading: TCP Chapter 21</div>
+              </td>
+              <td>
+                <div class="topic-meta">Whole v. Ground Meat, Cooking Methods</div>
+              </td>
+            </tr>
+
+            <tr data-types="regular">
+              <td class="week-cell">Week 14</td>
+              <td class="date-cell">10-May</td>
+              <td>
+                <div class="topic-title">Fish</div>
+                <div class="topic-meta">Reading: TCP Chapter 22</div>
+              </td>
+              <td>
+                <div class="topic-meta">Fish Butchery, Cooking Methods</div>
+              </td>
+            </tr>
+
+            <tr data-types="regular">
+              <td class="week-cell">Week 15</td>
+              <td class="date-cell">17-May</td>
+              <td>
+                <div class="topic-title">Food Presentation</div>
+                <div class="topic-meta">Reading: TCP Chapter 25</div>
+              </td>
+              <td>
+                <div class="topic-meta">Knife Skills Practical, Cooking Practical</div>
+              </td>
+            </tr>
+
+            <tr class="row-exam row-participation" data-types="exam participation">
+              <td class="week-cell">Week 16</td>
+              <td class="date-cell">24-May</td>
+              <td>
+                <span class="badge badge-exam">Final Exam</span>
+              </td>
+              <td>
+                <div class="topic-title">Lab Cleanup</div>
+                <span class="badge badge-pts">10 pts participation lab</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="filter-status" class="status-msg" role="status"></div>
+    </section>
+
+    <footer class="footer-meta">
+      CA 120 Spring 2027 Course Calendar &middot; Canvas Syllabus Embed
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+        const rows = Array.from(document.querySelectorAll('#schedule-tbody tr'));
+        const statusEl = document.getElementById('filter-status');
+        const printBtn = document.getElementById('print-btn');
+
+        function applyFilter(filter) {
+          let visibleCount = 0;
+          rows.forEach((row) => {
+            const types = (row.getAttribute('data-types') || '').split(/\s+/);
+            const show = filter === 'all' || types.includes(filter);
+            row.classList.toggle('is-hidden', !show);
+            if (show) visibleCount += 1;
+          });
+
+          buttons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+          });
+
+          if (statusEl) {
+            if (filter === 'all') {
+              statusEl.style.display = 'none';
+              statusEl.textContent = '';
+            } else {
+              statusEl.style.display = 'block';
+              statusEl.textContent = `Showing ${visibleCount} schedule row${visibleCount === 1 ? '' : 's'} for "${filter}".`;
+            }
+          }
+        }
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
+        });
+
+        if (printBtn) {
+          printBtn.addEventListener('click', () => window.print());
+        }
+      } catch (err) {
+        // Fail gracefully in restricted embed environments
+        console.error('Calendar filter initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
