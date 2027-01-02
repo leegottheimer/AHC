@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CA 120 – Week 2 Lab Checklist: Knife Skills Fundamentals</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.45in 0.55in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1f2937;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.4;
+      font-size: 10.5pt;
+    }
+
+    .page {
+      background: #ffffff;
+      max-width: 8.5in;
+      min-height: 10in;
+      margin: 0 auto;
+      padding: 0.5in 0.55in;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+    }
+
+    .print-bar {
+      max-width: 8.5in;
+      margin: 0 auto 12px auto;
+      text-align: right;
+    }
+
+    .print-btn {
+      background-color: #034678;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      font-size: 10pt;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #023358;
+    }
+
+    header {
+      border-bottom: 3px solid #034678;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #034678;
+      margin: 0 0 2px 0;
+    }
+
+    h1 {
+      font-size: 17pt;
+      margin: 0 0 8px 0;
+      color: #111827;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      font-size: 9.5pt;
+      margin-top: 6px;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .meta-field.grow {
+      flex: 1;
+    }
+
+    .line {
+      flex: 1;
+      border-bottom: 1px solid #374151;
+      min-width: 80px;
+      height: 14px;
+    }
+
+    .subtitle {
+      font-style: italic;
+      color: #4b5563;
+      font-size: 9.5pt;
+      margin: 8px 0 12px 0;
+    }
+
+    h2 {
+      font-size: 11.5pt;
+      color: #034678;
+      background-color: #eef4f8;
+      border-left: 4px solid #034678;
+      padding: 4px 10px;
+      margin: 14px 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    h3 {
+      font-size: 10pt;
+      color: #111827;
+      margin: 10px 0 4px 0;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 2px;
+    }
+
+    ul.checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul.checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 3.5px 0;
+      font-size: 9.8pt;
+    }
+
+    .checkbox {
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid #1f2937;
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: #ffffff;
+    }
+
+    .safety-box {
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 10px;
+    }
+
+    .safety-box h2 {
+      background: none;
+      border-left: none;
+      padding: 0;
+      margin: 0 0 6px 0;
+      color: #991b1b;
+    }
+
+    footer {
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #d1d5db;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      color: #4b5563;
+    }
+
+    .signoff {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      width: 240px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .print-bar {
+        display: none;
+      }
+      .page {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        max-width: 100%;
+        min-height: auto;
+      }
+      h2 {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .safety-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print Checklist</button>
+  </div>
+
+  <main class="page">
+    <header>
+      <p class="eyebrow">Allan Hancock College &bull; CA 120 &ndash; Principles of Foods 1 &bull; Building S, Room 107</p>
+      <h1>Week 2 Lab Checklist: Knife Skills Fundamentals</h1>
+      <div class="meta-row">
+        <div class="meta-field grow">
+          <strong>Student Name:</strong>
+          <span class="line"></span>
+        </div>
+        <div class="meta-field" style="width: 150px;">
+          <strong>Date:</strong>
+          <span class="line"></span>
+        </div>
+      </div>
+    </header>
+
+    <p class="subtitle">Focus on safe, repeatable habits and uniformity&mdash;not speed.</p>
+
+    <section>
+      <h2>1. Station Setup &amp; Equipment</h2>
+      <ul class="checklist">
+        <li><span class="checkbox"></span><span>Sanitize work surface before setting up.</span></li>
+        <li><span class="checkbox"></span><span>Place a <strong>damp paper towel or wet cloth</strong> flat under your cutting board to lock it in place.</span></li>
+        <li><span class="checkbox"></span><span>Gather tools: <strong>8&quot; Chef&rsquo;s knife</strong> (or Santoku), <strong>paring knife</strong>, and <strong>vegetable peeler</strong>.</span></li>
+        <li><span class="checkbox"></span><span>Set up <strong>2 stainless steel bowls or hotel pans</strong>: one for <strong>usable product</strong>, one for <strong>trim/scrap</strong>.</span></li>
+        <li><span class="checkbox"></span><span>Stage your <strong>sanitizer bucket</strong> and a <strong>clean side towel</strong> near your station.</span></li>
+      </ul>
+    </section>
+
+    <section class="safety-box">
+      <h2>2. Safety &amp; Technique Reminders</h2>
+      <ul class="checklist">
+        <li><span class="checkbox"></span><span>Use a relaxed <strong>pinch grip</strong> on the blade and keep your guide hand in a <strong>claw grip</strong>.</span></li>
+        <li><span class="checkbox"></span><span>Keep loose scraps off your cutting board&mdash;move trim immediately to the scrap bowl.</span></li>
+        <li><span class="checkbox"></span><span><strong>Stepping away?</strong> Lay your knife flat at the top edge of your cutting board with the blade facing away from you.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Required Cuts (Label &amp; Separate on Sheet Pan for Inspection)</h2>
+
+      <h3>Carrots &amp; Celery</h3>
+      <ul class="checklist">
+        <li><span class="checkbox"></span><span><strong>B&acirc;tonnet:</strong> 1/4&quot; &times; 1/4&quot; &times; 2&quot; (6&ndash;8 uniform sticks of each).</span></li>
+        <li><span class="checkbox"></span><span><strong>Small Dice:</strong> 1/4&quot; &times; 1/4&quot; &times; 1/4&quot; (cut from your b&acirc;tonnet; ~1/4 cup of each).</span></li>
+      </ul>
+
+      <h3>Onions</h3>
+      <ul class="checklist">
+        <li><span class="checkbox"></span><span><strong>Small Dice:</strong> 1/4&quot; &times; 1/4&quot; &times; 1/4&quot; (half an onion, root end intact).</span></li>
+        <li><span class="checkbox"></span><span><strong>Julienne:</strong> 1/8&quot; thin, uniform slices cut pole-to-pole (second half of onion).</span></li>
+      </ul>
+
+      <h3>Italian (Flat-Leaf) Parsley</h3>
+      <ul class="checklist">
+        <li><span class="checkbox"></span><span><strong>Chiffonade:</strong> Thin, uniform ribbons (~1 Tbsp; stack dry leaves, roll tightly, slice gently).</span></li>
+        <li><span class="checkbox"></span><span><strong>Mince:</strong> Finely minced (~1 Tbsp; tip anchored, smooth rocking motion, no bruising).</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Inspection, Knife Care &amp; Breakdown</h2>
+      <ul class="checklist">
+        <li><span class="checkbox"></span><span>Present all completed cuts clearly separated on your sheet pan for <strong>Chef Lee</strong> to inspect.</span></li>
+        <li><span class="checkbox"></span><span><strong>Take a clear photo</strong> of your completed, labeled cuts on the sheet pan and <strong>upload it to the Week 2 Canvas assignment</strong>.</span></li>
+        <li><span class="checkbox"></span><span><strong>Hand-wash</strong> knives immediately (blade facing away), <strong>dry completely</strong>, and store safely. <em>(Never leave knives in the sink or under towels.)</em></span></li>
+        <li><span class="checkbox"></span><span>Clear and properly dispose of scrap bowl; store usable product as directed.</span></li>
+        <li><span class="checkbox"></span><span>Wash, rinse, and <strong>sanitize</strong> your cutting board, tools, and work surface.</span></li>
+        <li><span class="checkbox"></span><span>Return all equipment to its designated spot in <strong>S-107</strong> before departing.</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>CA 120 &bull; Spring 2027 &bull; Building S, Room 107</span>
+      <div class="signoff">
+        <strong>Chef Lee Sign-Off:</strong>
+        <span class="line"></span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
